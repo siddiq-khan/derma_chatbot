@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Skin Disease Detection</title>
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Skin Disease Detection</h1>
+    <p>Upload a skin image to detect the disease and get care recommendations</p>
+
+    <!-- IMAGE UPLOAD FORM -->
+    <form action="/" method="POST" enctype="multipart/form-data">
+      <input type="file" name="image" accept="image/*" onchange="previewImage(event)" required>
+      <button type="submit">Analyze Image</button>
+    </form>
+    <img id="preview" class="preview"/>
+
+    <!-- IMAGE PREVIEW -->
+    {% if image_path %}
+    <div class="preview">
+      <h3>Uploaded Image</h3>
+      <img src="{{ url_for('static', filename=image_path) }}"
+      style="max-width:300px;border-radius:10px;">
+    </div>
+    {% endif %}
+
+    <!-- RESULT SECTION -->
+    {% if disease %}
+      <h3>Detected Disease: {{ disease }}</h3>
+      <p><i>Ask the chatbot below for food, care, and treatment guidance.</i></p>
+    {% endif %}
+
+<!-- CHATBOT SECTION -->
+    <div class="chat-container">
+      <h3>💬 Skin Care Chatbot</h3>
+
+      <div id="chatBox" class="chat-box">
+        <div class="bot">Hello! Ask me about care, food, or treatment 😊</div>
+      </div>
+
+      <div class="chat-input">
+        <input type="text" id="userMsg" placeholder="Ask something...">
+        <button onclick="sendMessage()">Send</button>
+      </div>
+    </div>
+
+</div>
+
+    <div class="footer">
+      AI-powered Skin Disease Chatbot
+    </div>
+  </div>
+<script defer src="/static/script.js"></script>
+</body>
+</html>

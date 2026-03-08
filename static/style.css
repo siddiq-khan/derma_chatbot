@@ -1,0 +1,226 @@
+/* ===== GLOBAL RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+
+/* ===== BODY ===== */
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, #bae6fd, transparent 60%),
+    radial-gradient(circle at bottom right, #bbf7d0, transparent 60%),
+    linear-gradient(135deg, #e0f2fe, #f0fdfa);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* ===== MAIN CONTAINER ===== */
+.container {
+  width: 100%;
+  max-width: 440px;
+  padding: 32px 26px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.12),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+  text-align: center;
+  animation: fadeIn 0.9s ease;
+}
+
+/* ===== TITLE ===== */
+.container h1 {
+  font-size: 26px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 8px;
+}
+
+.container p {
+  font-size: 14.5px;
+  color: #475569;
+  margin-bottom: 26px;
+  line-height: 1.6;
+}
+
+/* ===== FILE INPUT ===== */
+input[type="file"] {
+  width: 100%;
+  padding: 14px;
+  border: 2px dashed #38bdf8;
+  border-radius: 14px;
+  background: #f0f9ff;
+  cursor: pointer;
+  margin-bottom: 22px;
+  transition: border-color 0.3s, background 0.3s;
+}
+
+input[type="file"]:hover {
+  border-color: #22c55e;
+  background: #ecfeff;
+}
+
+input[type="file"]::-webkit-file-upload-button {
+  background: linear-gradient(135deg, #0284c7, #22c55e);
+  color: #fff;
+  border: none;
+  padding: 9px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+/* ===== BUTTON ===== */
+button {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #0ea5e9, #22c55e);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  letter-spacing: 0.3px;
+  transition: all 0.25s ease;
+}
+
+button:hover {
+  transform: translateY(-3px) scale(1.01);
+  box-shadow: 0 12px 30px rgba(34, 197, 94, 0.35);
+}
+
+/* ===== RESULT SECTION ===== */
+.result {
+  margin-top: 26px;
+  padding: 20px;
+  background: linear-gradient(135deg, #f8fafc, #ecfeff);
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 1px #e5e7eb;
+}
+
+.result h2 {
+  font-size: 19px;
+  color: #16a34a;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.result p {
+  font-size: 14.5px;
+  color: #334155;
+  line-height: 1.7;
+}
+
+/* ===== IMAGE PREVIEW ===== */
+.preview {
+  margin: 18px auto 0;
+  max-width: 280px;
+  display: none;
+}
+
+.preview img {
+  width: 100%;
+  border-radius: 14px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* ===== CHATBOT ===== */
+.chat-container {
+  margin-top: 30px;
+  padding: 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: inset 0 0 0 1px #e5e7eb;
+}
+
+.chat-box {
+  height: 220px;
+  overflow-y: auto;
+  padding: 12px;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1px #e5e7eb;
+}
+
+/* ===== CHAT BUBBLES ===== */
+.user,
+.bot {
+  max-width: 80%;
+  padding: 10px 14px;
+  margin: 8px 0;
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.user {
+  margin-left: auto;
+  background: linear-gradient(135deg, #0ea5e9, #38bdf8);
+  color: #ffffff;
+  border-bottom-right-radius: 4px;
+}
+
+.bot {
+  margin-right: auto;
+  background: #f1f5f9;
+  color: #0f172a;
+  border-bottom-left-radius: 4px;
+}
+
+/* ===== CHAT INPUT ===== */
+.chat-input {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid #cbd5f5;
+  outline: none;
+  font-size: 14px;
+}
+
+.chat-input input:focus {
+  border-color: #22c55e;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  margin-top: 24px;
+  font-size: 12px;
+  color: #64748b;
+  opacity: 0.9;
+}
+
+/* ===== ANIMATION ===== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 480px) {
+  .container {
+    padding: 24px 20px;
+  }
+
+  .container h1 {
+    font-size: 23px;
+  }
+}
